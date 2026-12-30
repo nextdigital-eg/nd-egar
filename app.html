@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر الإيجارات — مين دفع ومين متأخر</title>
+<meta name="description" content="دفتر إيجارات للشقق والمحلات: الوحدات والمستأجرين والإيجار الشهري ويوم الاستحقاق، وتحصيل كل شهر، والمتأخر على كل مستأجر.">
+<style>
+:root{--cream:#f7f2e8;--card:#fff;--ink:#1c1a17;--muted:#6f665a;--accent:#1f6b4f;--num:#a35a24;--line:#e7e0d3;--bad:#a8321f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+.top{background:var(--accent);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:54px}
+.top b{font-size:15px}
+.top a{margin-inline-start:auto;color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px}
+h1{font-size:25px;line-height:1.35;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.panel h2{margin:0 0 14px;font-size:18px}
+.fld{display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:12px}
+.fld>span{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:5px}
+.fld input,.fld select{width:100%;height:44px;box-sizing:border-box;border:1px solid var(--line);border-radius:11px;padding:0 12px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.btn{width:100%;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;background:var(--accent);color:#fff;cursor:pointer}
+.btn.alt{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:6px 0 0}
+.actions .btn{width:auto;flex:1;min-width:130px}
+.err{color:var(--bad);font-size:13px;font-weight:700;margin:2px 0 8px;min-height:0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:right;font-size:11.5px;color:var(--muted);font-weight:800;border-bottom:1px solid var(--line);padding:6px 4px}
+td{padding:8px 4px;border-bottom:1px solid #f0ece2;vertical-align:middle}
+td.n{white-space:nowrap;font-weight:800;unicode-bidi:isolate;direction:ltr;text-align:right}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.box{background:#faf7f0;border-radius:12px;padding:11px 13px}
+.box .l{font-size:12px;color:var(--muted);font-weight:800;margin-bottom:2px}
+.box .v{font-size:19px;font-weight:800;unicode-bidi:isolate;direction:ltr;text-align:right}
+.mini{background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--accent);font-weight:800;font-size:12px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.mini.del{color:var(--bad)}
+.mini.paid{background:#e8f1ec;border-color:#cfe3d8}
+.acts{display:flex;gap:4px;justify-content:flex-start;flex-wrap:wrap}
+.empty{color:var(--muted);font-size:14px;margin:6px 0 0}
+.foot{color:var(--muted);font-size:12.5px;margin:26px 0 40px}
+.tag{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#f1ece0;color:var(--muted)}
+.tag.in{background:#e8f1ec;color:var(--accent)}
+.tag.out{background:#fdece7;color:var(--bad)}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:10px 0 0}
+.mo{border:1px solid var(--line);border-radius:10px;padding:7px 4px;text-align:center;font-size:12px;cursor:pointer;background:#fff}
+.mo b{display:block;font-size:12.5px;font-weight:800;unicode-bidi:isolate;direction:ltr}
+.mo.paid{background:#e8f1ec;border-color:#cfe3d8;color:var(--accent)}
+.mo.late{background:#fdece7;border-color:#f3d3ca;color:var(--bad)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.dgrid div{background:#faf7f0;border-radius:10px;padding:8px 11px;font-size:13px}
+.dgrid span{display:block;color:var(--muted);font-size:11.5px;font-weight:800}
+@media print{.top,#addPanel,.foot,h1,.sub,.mini,.actions,.stat,#listPanel{display:none!important}.wrap{max-width:none;padding:0}#detailPanel{border:0;padding:0 8mm}}
+@media (max-width:560px){.stat{grid-template-columns:1fr 1fr}.stat .box:last-child{grid-column:1/-1}.two,.three{grid-template-columns:1fr}.months{grid-template-columns:repeat(4,1fr)}#listPanel table tr>:nth-child(3){display:none}#listPanel th,#listPanel td{font-size:12px;padding:6px 3px}}
+</style></head><body>
+<div class="top"><div class="wrap"><b>دفتر الإيجارات</b><a href="./">الصفحة</a></div></div>
+<div class="wrap">
+<h1>مين دفع الشهر ده ومين متأخر؟</h1>
+<p class="sub">الوحدات والمستأجرين والإيجار ويوم الاستحقاق — وكل شهر تعليمه «مدفوع» بدوسة، والدفتر بيحسب المتأخر لوحده.</p>
+
+<div class="panel" id="addPanel">
+  <h2>1. وحدة جديدة</h2>
+  <div class="two">
+    <label class="fld"><span>اسم المستأجر</span><input id="i-name" placeholder="مثال: محمد سعيد"></label>
+    <label class="fld"><span>الوحدة</span><input id="i-unit" placeholder="مثال: شقة 3 — الدور التاني"></label>
+  </div>
+  <div class="three">
+    <label class="fld"><span>الإيجار الشهري (جنيه)</span><input id="i-rent" inputmode="numeric" placeholder="4500"></label>
+    <label class="fld"><span>يوم الاستحقاق</span><input id="i-due" inputmode="numeric" placeholder="5"></label>
+    <label class="fld"><span>مدة العقد (شهور)</span><input id="i-months" inputmode="numeric" placeholder="12"></label>
+  </div>
+  <div class="three">
+    <label class="fld"><span>بداية العقد</span><input id="i-start" type="date"></label>
+    <label class="fld"><span>التأمين (جنيه)</span><input id="i-dep" inputmode="numeric" placeholder="4500"></label>
+    <label class="fld"><span>رقم تليفون</span><input id="i-phone" inputmode="tel" placeholder="01xxxxxxxxx"></label>
+  </div>
+  <div class="err" id="i-err"></div>
+  <button class="btn" id="i-add">أضف الوحدة</button>
+</div>
+
+<div class="panel" id="listPanel">
+  <h2>2. الوحدات</h2>
+  <div class="stat">
+    <div class="box"><div class="l">عدد الوحدات</div><div class="v" id="s-count">0</div></div>
+    <div class="box"><div class="l">إيجار الشهر (كل الوحدات)</div><div class="v" id="s-month">0</div></div>
+    <div class="box"><div class="l">متأخر عليهم</div><div class="v" id="s-late">0</div></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>المستأجر</th><th>الوحدة</th><th>الإيجار</th><th>استحقاق</th><th>حالة الشهر</th><th>إجراءات</th></tr></thead>
+    <tbody id="u-rows"></tbody>
+  </table></div>
+  <p class="empty" id="u-empty">لسه مفيش وحدات. ابدأ من فوق.</p>
+  <div class="actions">
+    <button class="btn alt" id="csv">تصدير CSV</button>
+    <button class="btn alt" id="print">طباعة</button>
+  </div>
+</div>
+
+<div class="panel" id="detailPanel">
+  <h2>3. كشف الوحدة</h2>
+  <p class="empty" id="d-empty">اختار وحدة من الجدول تشوف شهورها.</p>
+  <div id="d-body" style="display:none">
+    <div class="dgrid">
+      <div><span>المستأجر</span><b id="d-name">—</b></div>
+      <div><span>الوحدة</span><b id="d-unit">—</b></div>
+      <div><span>الإيجار الشهري</span><b id="d-rent">0</b></div>
+      <div><span>التأمين</span><b id="d-dep">0</b></div>
+      <div><span>مستحق لحد النهاردة</span><b id="d-due">0</b></div>
+      <div><span>محصل</span><b id="d-paid">0</b></div>
+      <div><span>متأخر</span><b id="d-late">0</b></div>
+      <div><span>آخر يوم في العقد</span><b id="d-end">—</b></div>
+    </div>
+    <div class="months" id="d-months"></div>
+    <p class="empty" id="d-hint">دوس على أي شهر عشان تحوّله مدفوع أو ترجّعه متأخر.</p>
+  </div>
+</div>
+
+<p class="foot">كل حاجة محفوظة على الجهاز ده لوحده (متصفحك). مفيش حاجة بتطلع على أي سيرفر.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+var KEY='egar.v1';
+var S={units:[],sel:null};
+var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&Array.isArray(o.units)){S.units=o.units;S.sel=o.sel||null;}}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function fmt(n){return (Math.round(n*100)/100).toLocaleString('en-US')}
+function today(){var d=new Date();return {y:d.getFullYear(),m:d.getMonth()}}
+function unitMonths(u){
+  var out=[],st=new Date(u.start+'T00:00:00');
+  if(isNaN(st.getTime()))st=new Date();
+  for(var i=0;i<u.months;i++){
+    var d=new Date(st.getFullYear(),st.getMonth()+i,1);
+    out.push({y:d.getFullYear(),m:d.getMonth(),key:d.getFullYear()+'-'+d.getMonth()});
+  }
+  return out;
+}
+function dueMonths(u){
+  var t=today(),out=[];
+  unitMonths(u).forEach(function(m){
+    if(m.y<t.y||(m.y===t.y&&m.m<=t.m))out.push(m);
+  });
+  return out;
+}
+function unitPaid(u){var s=0;for(var k in u.paid){if(u.paid[k])s+=u.rent}return s}
+function unitDue(u){return dueMonths(u).length*u.rent}
+function unitLate(u){return Math.max(0,unitDue(u)-unitPaid(u))}
+function curMonthKey(){var t=today();return t.y+'-'+t.m}
+function renderStats(){
+  var m=0,l=0;
+  S.units.forEach(function(u){m+=u.rent;l+=unitLate(u)});
+  document.getElementById('s-count').textContent=S.units.length;
+  document.getElementById('s-month').textContent=fmt(m);
+  document.getElementById('s-late').textContent=fmt(l);
+  document.getElementById('s-late').className='v'+(l>0?' neg':'');
+}
+function renderList(){
+  var tb=document.getElementById('u-rows');tb.innerHTML='';
+  document.getElementById('u-empty').style.display=S.units.length?'none':'block';
+  S.units.forEach(function(u,ix){
+    var tr=document.createElement('tr');
+    var paidThis=!!u.paid[curMonthKey()];
+    var late=unitLate(u);
+    tr.innerHTML='<td>'+esc(u.name)+'</td><td>'+esc(u.unit)+'</td>'+
+      '<td class="n">'+fmt(u.rent)+'</td><td class="n">'+u.due+'</td>'+
+      '<td>'+(paidThis?'<span class="tag in">مدفوع</span>':'<span class="tag out">'+(late>0?'متأخر':'لسه')+'</span>')+'</td>'+
+      '<td class="acts"></td>';
+    var a=tr.lastChild;
+    var b1=document.createElement('button');b1.className='mini'+(paidThis?' paid':'');b1.textContent=paidThis?'إلغاء الدفع':'تحصيل';
+    b1.onclick=function(){u.paid[curMonthKey()]=!paidThis;save();renderAll()};
+    var b2=document.createElement('button');b2.className='mini';b2.textContent='كشف';
+    b2.onclick=function(){S.sel=ix;save();renderAll()};
+    var b3=document.createElement('button');b3.className='mini del';b3.textContent='حذف';
+    b3.onclick=function(){if(confirm('تحذف '+u.name+' من الدفتر؟')){S.units.splice(ix,1);if(S.sel===ix)S.sel=null;save();renderAll()}};
+    a.appendChild(b1);a.appendChild(b2);a.appendChild(b3);
+    tb.appendChild(tr);
+  });
+}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function renderDetail(){
+  var u=S.units[S.sel];
+  var body=document.getElementById('d-body'),empty=document.getElementById('d-empty');
+  if(!u){body.style.display='none';empty.style.display='block';return}
+  body.style.display='block';empty.style.display='none';
+  document.getElementById('d-name').textContent=u.name;
+  document.getElementById('d-unit').textContent=u.unit;
+  document.getElementById('d-rent').textContent=fmt(u.rent);
+  document.getElementById('d-dep').textContent=fmt(u.dep||0);
+  document.getElementById('d-due').textContent=fmt(unitDue(u));
+  document.getElementById('d-paid').textContent=fmt(unitPaid(u));
+  document.getElementById('d-late').textContent=fmt(unitLate(u));
+  var ms=unitMonths(u);
+  var last=ms[ms.length-1];
+  document.getElementById('d-end').textContent=last?('1 '+MON[last.m]+' '+last.y):'—';
+  var box=document.getElementById('d-months');box.innerHTML='';
+  ms.forEach(function(m){
+    var k=m.y+'-'+m.m;
+    var el=document.createElement('div');
+    var paid=!!u.paid[k];
+    var isDue=(m.y<today().y||(m.y===today().y&&m.m<=today().m));
+    el.className='mo'+(paid?' paid':(isDue?' late':''));
+    el.innerHTML=MON[m.m].slice(0,4)+'<b>'+(paid?'✓':(isDue?fmt(u.rent):'—'))+'</b>';
+    el.onclick=function(){u.paid[k]=!paid;save();renderAll()};
+    box.appendChild(el);
+  });
+}
+function renderAll(){renderStats();renderList();renderDetail()}
+function add(){
+  var name=document.getElementById('i-name').value.trim();
+  var unit=document.getElementById('i-unit').value.trim();
+  var rent=parseFloat(document.getElementById('i-rent').value);
+  var due=parseInt(document.getElementById('i-due').value,10);
+  var mv=document.getElementById('i-months').value.trim();var months=mv===''?12:parseInt(mv,10);
+  var start=document.getElementById('i-start').value||new Date().toISOString().slice(0,10);
+  var dep=parseFloat(document.getElementById('i-dep').value)||0;
+  var phone=document.getElementById('i-phone').value.trim();
+  var err=document.getElementById('i-err');err.textContent='';
+  if(!name){err.textContent='اكتب اسم المستأجر الأول.';return}
+  if(!(rent>0)){err.textContent='الإيجار الشهري لازم يكون رقم أكبر من صفر.';return}
+  if(!(due>=1&&due<=28)){err.textContent='يوم الاستحقاق من 1 لـ 28.';return}
+  if(months<1||months>120){err.textContent='مدة العقد من شهر لـ 120 شهر.';return}
+  S.units.push({name:name,unit:unit||'—',rent:rent,due:due,months:months,start:start,dep:dep,phone:phone,paid:{}});
+  S.sel=S.units.length-1;
+  ['i-name','i-unit','i-rent','i-due','i-dep','i-phone'].forEach(function(id){document.getElementById(id).value=''});
+  document.getElementById('i-months').value='';
+  save();renderAll();
+}
+document.getElementById('i-add').onclick=add;
+document.getElementById('csv').onclick=function(){
+  var rows=[['المستأجر','الوحدة','الإيجار','يوم الاستحقاق','مستحق','محصل','متأخر']];
+  S.units.forEach(function(u){rows.push([u.name,u.unit,u.rent,u.due,unitDue(u),unitPaid(u),unitLate(u)])});
+  var csv='\ufeff'+rows.map(function(r){return r.join(',')}).join('\n');
+  var a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='egar.csv';document.body.appendChild(a);a.click();a.remove();
+};
+document.getElementById('print').onclick=function(){window.print()};
+load();renderAll();
+window.__egar={S:S,fmt:fmt,unitDue:unitDue,unitPaid:unitPaid,unitLate:unitLate,add:add};
+})();
+</script>
+<script src="license-lite.js"></script>
+<script>Lic.init({product:'egar',trialDays:7});</script>
+</body></html>
