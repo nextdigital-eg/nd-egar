@@ -1,0 +1,116 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر الإيجارات — مين دفع الشهر ده ومين متأخر</title>
+<meta name="description" content="دفتر إيجارات للشقق والمحلات: الوحدات والمستأجرين والإيجار ويوم الاستحقاق، تحصيل كل شهر بدوسة، والمتأخر على كل مستأجر بيتحسب لوحده.">
+<style>
+:root{--cream:#f7f2e8;--card:#ffffff;--ink:#1c1a17;--muted:#6f665a;--accent:#1f6b4f;--num:#a35a24;--line:#e7e0d3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
+.page{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+header.bar{padding:22px 0 0}
+.brand{font-weight:800;font-size:15px}
+.brand a{color:var(--ink);text-decoration:none}
+.hero{padding:40px 0 0}
+.heroGrid{display:grid;grid-template-columns:1fr 330px;gap:44px;align-items:center}
+.hero h1{font-size:42px;line-height:1.26;margin:0 0 16px;letter-spacing:-.6px;text-align:right}
+.hero p.lead{margin:0 0 24px;color:var(--muted);font-size:18px;max-width:760px;text-align:right}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.chip{background:var(--card);border-radius:14px;padding:14px 22px;min-width:150px}
+.chip b{display:block;color:var(--num);font-size:26px;font-weight:800;line-height:1.1}
+.chip span{font-size:13px;color:var(--muted)}
+.num,.chip b,.priceRow b,.card .n,input,select,.phone{font-feature-settings:"locl" 0,"lnum" 1;font-variant-numeric:lining-nums tabular-nums}
+.priceRow{display:flex;align-items:baseline;gap:12px;margin:0 0 20px;flex-wrap:wrap}
+.priceRow b{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.priceRow span{color:var(--muted);font-size:14px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 30px;border-radius:14px}
+.cta.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.phone{border-radius:34px;background:#111;padding:9px;box-shadow:0 22px 40px rgba(28,26,23,.18)}
+.phone img{display:block;width:100%;border-radius:26px}
+section.sec{margin-top:56px}
+section.sec h2{font-size:26px;margin:0 0 20px;letter-spacing:-.3px;text-align:right}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border-radius:16px;padding:20px}
+.card .n{color:var(--num);font-weight:800;font-size:22px;line-height:1.1;margin-bottom:6px}
+.card .t{font-weight:800;font-size:16px;margin-bottom:4px}
+.card .d{color:var(--muted);font-size:14px}
+.faq .row{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+.faq .q{font-weight:800;margin:0 0 6px}
+.faq .a{margin:0;color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border-radius:16px;padding:20px}
+.step b{display:block;color:var(--accent);font-size:15px;margin-bottom:6px}
+.foot{margin-top:56px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:18px}
+.wa{position:fixed;inset-inline-start:18px;bottom:18px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.18);font-size:15px}
+@media(max-width:860px){.heroGrid{grid-template-columns:1fr;gap:26px}.phone{max-width:320px;margin:0 auto}.cards,.cards.three,.steps{grid-template-columns:1fr 1fr}.hero h1{font-size:32px}}
+@media(max-width:560px){.cards,.cards.three,.steps{grid-template-columns:1fr}.hero h1{font-size:28px}}
+</style></head><body>
+<div class="page">
+<header class="bar"><div class="brand"><a href="./">نكست ديجيتال</a></div></header>
+
+<section class="hero">
+  <div class="heroGrid">
+    <div>
+      <h1>مين دفع الشهر ده، ومين لسه عليه؟</h1>
+      <p class="lead">دفتر إيجارات للشقق والمحلات. بتكتب الوحدة والمستأجر والإيجار ويوم الاستحقاق مرة واحدة، وبعد كده كل شهر بتدوس «تحصيل» — والدفتر بيحسب المتأخر لوحده، وبيوريك العقود اللي خلصت.</p>
+      <div class="chips">
+        <div class="chip"><b>3 ثواني</b><span>تعرف المتأخر كله</span></div>
+        <div class="chip"><b>12 شهر</b><span>كشف لكل وحدة</span></div>
+        <div class="chip"><b>CSV</b><span>تصدير للمحاسب</span></div>
+      </div>
+      <div class="priceRow"><b>750 ج.م</b><span>مرة واحدة — مش اشتراك شهري</span></div>
+      <div class="ctas">
+        <a class="cta" href="app.html">افتح الدفتر</a>
+        <a class="cta alt" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA">اسأل على واتساب</a>
+      </div>
+    </div>
+    <div class="phone"><img src="shot.png" alt="شاشة دفتر الإيجارات"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>اللي بتعمله في الدقيقة الأولى</h2>
+  <div class="cards">
+    <div class="card"><div class="n">01</div><div class="t">الوحدة والمستأجر</div><div class="d">اسم المستأجر، الوحدة، الإيجار الشهري، يوم الاستحقاق، ومدة العقد.</div></div>
+    <div class="card"><div class="n">02</div><div class="t">تحصيل بدوسة</div><div class="d">كل شهر بيتعلّم «مدفوع» بدوسة واحدة، والغلط بيترجع بنفس الدوسة.</div></div>
+    <div class="card"><div class="n">03</div><div class="t">المتأخر لوحده</div><div class="d">الدفتر بيحسب الشهور اللي فاتت واللي مدفعش فيها ويجمعها على المستأجر.</div></div>
+    <div class="card"><div class="n">04</div><div class="t">كشف 12 شهر</div><div class="d">تفتح الوحدة تشوف كل شهور العقد: مدفوع، متأخر، والباقي.</div></div>
+    <div class="card"><div class="n">05</div><div class="t">إجمالي الشهر</div><div class="d">إيجار كل الوحدات في الشهر، والمتأخر الكلي، في سطر واحد فوق.</div></div>
+    <div class="card"><div class="n">06</div><div class="t">تصدير CSV</div><div class="d">ملف تفتحه إكسل أو تبعت للمحاسب في ثانية.</div></div>
+    <div class="card"><div class="n">07</div><div class="t">طباعة</div><div class="d">تطبع كشف الوحدة وتوديه للمستأجر بدل ما تتخانق في الأرقام.</div></div>
+    <div class="card"><div class="n">08</div><div class="t">بيانات على جهازك</div><div class="d">مفيش سيرفر ومفيش حساب. الدفتر على المتصفح اللي بتستخدمه.</div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>لمين ده بالظبط</h2>
+  <div class="cards three">
+    <div class="card"><div class="t">صاحب شقق مؤجرة</div><div class="d">من 3 لـ 20 وحدة. تعرف مين دفع من غير ما تفتح واتساب وتدور في المحادثات.</div></div>
+    <div class="card"><div class="t">محلات ومكاتب</div><div class="d">إيجار شهري بيوم استحقاق ثابت — والدفتر بينبهك قبل ما الشهر يعدي.</div></div>
+    <div class="card"><div class="t">ورثة ووكيل إيجارات</div><div class="d">أكتر من وحدة لأكتر من مالك، والكشف بيبان قدام الكل في دقيقة.</div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>إزاي بيشتغل</h2>
+  <div class="steps">
+    <div class="step"><b>1. تفتح اللينك</b>من الموبايل أو الكمبيوتر. مفيش تنزيل ولا حساب.</div>
+    <div class="step"><b>2. تكتب وحداتك</b>كل وحدة سطر: المستأجر، الإيجار، يوم الاستحقاق.</div>
+    <div class="step"><b>3. تحصّل كل شهر</b>دوسة على الشهر، والدفتر يقولك الباقي والمتأخر.</div>
+  </div>
+</section>
+
+<section class="sec faq">
+  <h2>أسئلة بتتكرر</h2>
+  <div class="row"><p class="q">البيانات بتتحفظ فين؟</p><p class="a">على جهازك في المتصفح. مفيش سيرفر ومفيش حد بيشوفها، وممكن تصدّرها CSV في أي وقت.</p></div>
+  <div class="row"><p class="q">ينفع أكتر من وحدة؟</p><p class="a">أي عدد. الدفتر بيجمع إيجار الشهر لكل الوحدات ويحسب المتأخر الكلي.</p></div>
+  <div class="row"><p class="q">ولو المستأجر دفع نص الشهر؟</p><p class="a">تقدر تسجّل الشهر مدفوع لما يقفل، والدفتر بيحسب الشهور اللي فاتت من غير دفع بس.</p></div>
+  <div class="row"><p class="q">بيشتغل من غير نت؟</p><p class="a">بعد ما الصفحة تفتح مرة، بتشتغل عادي. البيانات محفوظة على الجهاز.</p></div>
+  <div class="row"><p class="q">أجربه قبل ما أشتري؟</p><p class="a">الدفتر بيفتح لك تجربة 7 أيام كاملة. لو عجبك بتاخد كود التفعيل على واتساب.</p></div>
+</section>
+
+<p class="foot">نكست ديجيتال — أدوات للمحلات والورش الصغيرة في مصر. الدفع عند الاستلام على واتساب 01041665487.</p>
+</div>
+<a class="wa" href="https://wa.me/201041665487">واتساب</a>
+</body></html>
